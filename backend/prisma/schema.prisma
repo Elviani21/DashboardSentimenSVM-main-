@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-py"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique @db.VarChar(100)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         String   @default("admin") @db.VarChar(50)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model UlasanKampus {
+  id            Int      @id @default(autoincrement())
+  namaTempat    String   @map("nama_tempat") @db.VarChar(200)
+  namaPengguna  String   @map("nama_pengguna") @db.VarChar(200)
+  rating        Int
+  teksUlasan    String   @map("teks_ulasan") @db.Text
+  hasilSentimen String   @map("hasil_sentimen") @db.VarChar(50)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("ulasan_kampus")
+}

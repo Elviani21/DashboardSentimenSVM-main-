@@ -1,0 +1,26 @@
+# --- Backend & API ---
+fastapi==0.115.0
+uvicorn==0.32.0
+prisma==0.15.0
+PyJWT==2.13.0
+passlib[bcrypt]==1.7.4
+python-multipart
+python-dotenv
+sqlalchemy
+
+# --- Data Science & AI Engine ---
+scikit-learn
+pandas
+numpy
+joblib
+PySastrawi
+openpyxl
+
+# --- Visualization (EDA) ---
+matplotlib
+seaborn
+wordcloud
+
+# --- Notebook Support ---
+ipykernel
+notebook
